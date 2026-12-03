@@ -1,0 +1,8 @@
+<main class="page-shell listing-page category-show-page">
+  <header class="listing-heading"><p class="eyebrow"><%= link_to "All topics", categories_path, class: "text-link" %></p><h1><%= @category.name %></h1><p class="listing-intro"><%= @category.description.presence || "Published stories filed under #{@category.name}." %></p></header>
+  <% if @posts.any? %>
+    <section class="post-grid" aria-label="Published stories in <%= @category.name %>"><%= render partial: "posts/post_card", collection: @posts, as: :post %></section>
+  <% else %>
+    <section class="empty-state listing-empty"><span class="empty-mark" aria-hidden="true">R</span><h2>No published stories in this topic yet.</h2><p>Check back soon for new writing in <%= @category.name %>.</p><%= link_to "Browse all topics", categories_path, class: "text-link" %></section>
+  <% end %>
+</main>

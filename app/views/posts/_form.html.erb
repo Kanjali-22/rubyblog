@@ -1,0 +1,10 @@
+<%= form_with model: post, class: "post-form" do |form| %>
+  <% if post.errors.any? %><div class="validation-summary" role="alert" aria-labelledby="error-heading"><h2 id="error-heading"><%= pluralize(post.errors.count, "error") %> prevented this post from being saved:</h2><ul><% post.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div><% end %>
+  <div class="field"><%= form.label :title %><%= form.text_field :title, maxlength: 255, required: true, autocomplete: "off" %></div>
+  <div class="field"><%= form.label :excerpt, "Short summary (optional)" %><%= form.text_area :excerpt, rows: 3, maxlength: 500 %><small>Up to 500 characters. Shown on the listing page.</small></div>
+  <div class="field"><%= form.label :content %><%= form.text_area :content, rows: 14, required: true %></div>
+  <div class="field"><%= form.label :featured_image, "Featured image (optional)" %><%= form.file_field :featured_image, accept: "image/jpeg,image/png,image/webp,image/gif" %><small>JPEG, PNG, WebP, or GIF. Maximum 5 MB.</small></div>
+  <div class="field"><%= form.label :category_id, "Category (optional)" %><%= form.collection_select :category_id, @categories, :id, :name, { include_blank: "Uncategorized" } %></div>
+  <div class="field"><%= form.label :status %><%= form.select :status, Post::STATUSES.map { |status| [status.titleize, status] } %><small>Drafts are hidden from public pages. Publishing makes this post public.</small></div>
+  <div class="form-actions"><%= form.submit class: "button button-primary" %><%= link_to "Cancel", posts_path, class: "text-link" %></div>
+<% end %>

@@ -1,0 +1,10 @@
+<article class="post-card">
+  <%= link_to post_path(post), class: "post-card-image-link", aria: { label: "Read #{post.title}" } do %>
+    <% if post.featured_image.attached? %><%= image_tag post.featured_image, alt: post.title, class: "post-card-image", loading: "lazy" %><% else %><span class="post-card-placeholder" aria-hidden="true"><span>RubyBlog</span></span><% end %>
+  <% end %>
+  <div class="post-card-body">
+    <% if post.category %><p class="post-category"><%= link_to post.category.name, category_path(post.category) %></p><% end %>
+    <p class="post-date"><%= post.published_at.strftime("%B %-d, %Y") %></p><p class="post-byline">By <%= post.user.name %></p>
+    <h3><%= link_to post.title, post_path(post) %></h3><p class="post-card-excerpt"><%= post.excerpt.presence || truncate(post.content, length: 150) %></p><%= link_to "Read story", post_path(post), class: "text-link" %>
+  </div>
+</article>

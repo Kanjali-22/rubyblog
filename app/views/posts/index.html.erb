@@ -1,0 +1,5 @@
+<main class="page-shell listing-page">
+  <header class="listing-heading"><p class="eyebrow">The RubyBlog journal</p><h1>Stories for<br><span>the curious.</span></h1><p class="listing-intro">A collection of thoughtful perspectives, creative sparks, and ideas to carry with you.</p></header>
+  <% if @categories.any? %><nav class="listing-categories" aria-label="Filter by category"><span>Explore topics</span><%= link_to "All stories", posts_path, class: "category-filter-chip" %><% @categories.each do |category| %><%= link_to category.name, category_path(category), class: "category-filter-chip" %><% end %></nav><% end %>
+  <% if @posts.any? %><section class="post-grid" aria-label="Published stories"><%= render partial: "post_card", collection: @posts, as: :post %></section><% else %><section class="empty-state listing-empty"><span class="empty-mark" aria-hidden="true">R</span><h2>Nothing published just yet.</h2><p>Our journal is getting ready. Come back soon for the first story.</p><%= link_to "Back to home", root_path, class: "text-link" %></section><% end %>
+</main>

@@ -1,0 +1,10 @@
+<%= form_with model: [post, comment], class: "comment-form" do |form| %>
+  <% if comment.errors.any? %>
+    <div class="validation-summary" role="alert" aria-labelledby="comment-error-heading">
+      <h3 id="comment-error-heading">Please review your comment:</h3>
+      <ul><% comment.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+  <div class="field"><%= form.label :content, "Your comment" %><%= form.text_area :content, rows: 5, required: true, maxlength: 5_000 %><small>Comments are reviewed before they appear.</small></div>
+  <%= form.submit "Submit for review", class: "button button-primary" %>
+<% end %>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "RubyBlog - Stories and ideas" %></title>
+    <meta name="description" content="Thoughtful stories on creativity, culture, and the little things that make a life.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="RubyBlog">
+    <meta name="theme-color" content="#f7f6f2">
+    <%= csrf_meta_tags %><%= csp_meta_tag %><%= stylesheet_link_tag :app, "data-turbo-track": "reload" %><%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header"><nav class="site-nav page-shell" aria-label="Main navigation">
+      <%= link_to "RubyBlog", root_path, class: "brand" %>
+      <div class="nav-links"><%= link_to "Home", root_path %><%= link_to "Journal", posts_path %><%= link_to "Topics", categories_path %><%= link_to "About", about_path %><%= link_to "Contact", contact_path %>
+        <% if current_user %><%= link_to "Write", new_post_path, class: "nav-cta" %><% if current_user.admin? %><%= link_to "Admin", admin_dashboard_path %><% end %><%= button_to "Sign out", session_path, method: :delete, class: "nav-signout" %><% else %><%= link_to "Sign in", new_session_path %><%= link_to "Join", signup_path, class: "nav-cta" %><% end %>
+      </div>
+    </nav></header>
+    <% if notice.present? %><p class="flash flash-notice" role="status"><%= notice %></p><% end %><% if alert.present? %><p class="flash flash-alert" role="alert"><%= alert %></p><% end %>
+    <div id="main-content"><%= yield %></div>
+    <footer class="site-footer"><div class="page-shell footer-inner"><div><%= link_to "RubyBlog", root_path, class: "brand" %><p>Thoughtful writing, shared with everyone.</p></div><div class="footer-links"><%= link_to "Journal", posts_path %><%= link_to "Topics", categories_path %><%= link_to "About", about_path %><%= link_to "Contact", contact_path %></div><p class="footer-copyright">An independent journal for curious minds.</p></div></footer>
+  </body>
+</html>

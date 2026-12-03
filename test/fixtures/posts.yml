@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+published_post:
+  title: Public article
+  content: An article available to readers.
+  excerpt: A short public summary.
+  slug: public-article
+  status: published
+  published_at: 2026-12-03 10:00:00
+  user: one
+  category: culture
+
+draft_post:
+  title: Private draft
+  content: Work in progress.
+  slug: private-draft
+  status: draft
+  user: one
+  category: culture

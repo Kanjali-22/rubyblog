@@ -1,0 +1,8 @@
+<main class="page-shell admin-shell">
+  <header class="admin-page-heading"><div><p class="eyebrow">RubyBlog administration</p><h1>Categories</h1></div><%= link_to "Add category", new_admin_category_path, class: "button button-primary" %></header>
+  <% if @categories.any? %>
+    <div class="admin-category-list"><% @categories.each do |category| %><article class="admin-category-row"><div><h2><%= category.name %></h2><p><%= category.description.presence || "No description" %></p><p class="category-slug">/<%= category.slug %></p></div><div class="admin-category-actions"><%= link_to "Edit", edit_admin_category_path(category), class: "button button-secondary" %><%= button_to "Delete", admin_category_path(category), method: :delete, class: "button button-danger", form: { data: { turbo_confirm: "Delete this category? Categories with posts cannot be deleted." } } %></div></article><% end %></div>
+  <% else %>
+    <section class="empty-state"><h2>No categories yet.</h2><p>Create categories to organize published posts.</p><%= link_to "Add a category", new_admin_category_path, class: "button button-primary" %></section>
+  <% end %>
+</main>

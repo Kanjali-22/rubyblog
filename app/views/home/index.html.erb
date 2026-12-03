@@ -1,0 +1,13 @@
+<main>
+  <section class="hero page-shell">
+    <div class="hero-copy"><p class="eyebrow">A journal for curious minds</p><h1>Ideas worth<br><span>staying for.</span></h1><p class="hero-description">Thoughtful stories on creativity, culture, and the little things that make a life.</p><div class="hero-actions"><%= link_to "Explore the journal", posts_path, class: "button button-primary" %><%= link_to "Our story", about_path, class: "text-link" %></div><p class="hero-note">Fresh perspectives, published with care.</p></div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-art-sun"></div><div class="hero-art-shape hero-art-shape-one"></div><div class="hero-art-shape hero-art-shape-two"></div><div class="hero-art-caption">READ<br>WANDER<br>RETURN</div></div>
+  </section>
+  <section class="home-section page-shell"><header class="section-heading"><div><p class="eyebrow">The latest</p><h2>Featured reads</h2></div><%= link_to "View all stories", posts_path, class: "text-link" %></header>
+    <% if @featured_posts.any? %><div class="post-grid"><%= render partial: "posts/post_card", collection: @featured_posts, as: :post %></div><% else %><section class="empty-state"><span class="empty-mark" aria-hidden="true">R</span><h3>The first story is still taking shape.</h3><p>Check back soon for something thoughtful to read.</p><%= link_to "Visit the journal", posts_path, class: "text-link" %></section><% end %>
+  </section>
+  <section class="topics-section"><div class="page-shell topics-inner"><div><p class="eyebrow">Find your thread</p><h2>Room for every kind of curiosity.</h2><p class="muted">Browse stories by the subjects that interest you.</p></div>
+    <% if @categories.any? %><div class="topic-list" aria-label="Browse categories"><% @categories.each do |category| %><%= link_to category.name, category_path(category), class: "topic-chip" %><% end %></div><% else %><p class="muted">Topics are coming soon.</p><% end %>
+  </div></section>
+  <section class="home-cta page-shell"><p class="eyebrow">Stay a little longer</p><h2>There is always another good story.</h2><p>Settle in with the latest writing from RubyBlog.</p><%= link_to "Browse all articles", posts_path, class: "button button-light" %></section>
+</main>

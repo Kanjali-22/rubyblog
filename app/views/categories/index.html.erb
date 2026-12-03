@@ -1,0 +1,12 @@
+<main class="page-shell category-index-page">
+  <header class="category-page-heading"><p class="eyebrow">Browse the journal</p><h1>Explore by topic</h1><p class="muted">Follow a subject and find stories that speak to your curiosity.</p></header>
+  <% if @categories.any? %>
+    <section class="category-grid" aria-label="Categories">
+      <% @categories.each do |category| %>
+        <article class="category-card"><p class="eyebrow">RubyBlog topic</p><h2><%= link_to category.name, category_path(category) %></h2><p><%= category.description.presence || "Explore published stories in #{category.name}." %></p><%= link_to "Explore topic", category_path(category), class: "text-link" %></article>
+      <% end %>
+    </section>
+  <% else %>
+    <section class="empty-state"><h2>Topics are coming soon.</h2><p>There are no categories to browse yet.</p></section>
+  <% end %>
+</main>

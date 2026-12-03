@@ -1,0 +1,6 @@
+<main class="page-shell admin-shell">
+  <p class="eyebrow">RubyBlog administration</p><h1>Admin access</h1><p class="muted">This protected area is available only to accounts with the administrator role.</p>
+  <nav class="admin-dashboard-links" aria-label="Administration"><%= link_to "Manage categories", admin_categories_path, class: "button button-primary" %> <%= link_to "Moderate comments", admin_comments_path, class: "button button-secondary" %></nav>
+  <section class="admin-stats" aria-label="Application totals"><div><span>Users</span><strong><%= @user_count %></strong></div><div><span>Posts</span><strong><%= @post_count %></strong></div></section>
+  <section class="admin-drafts"><h2>Drafts</h2><% if @draft_posts.any? %><ul><% @draft_posts.each do |post| %><li><%= link_to post.title, post_path(post) %><span>by <%= post.user.name %></span></li><% end %></ul><% else %><p class="muted">There are no drafts to review.</p><% end %></section>
+</main>

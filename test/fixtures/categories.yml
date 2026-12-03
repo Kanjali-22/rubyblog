@@ -1,0 +1,9 @@
+culture:
+  name: Culture
+  slug: culture
+  description: Stories about culture.
+
+writing:
+  name: Writing
+  slug: writing
+  description: Notes on the craft of writing.

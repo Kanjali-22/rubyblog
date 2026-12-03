@@ -1,0 +1,13 @@
+<main class="page-shell admin-shell admin-comments-page">
+  <p class="eyebrow">RubyBlog administration</p><h1>Comment moderation</h1><p class="muted">Only approved comments appear on public post pages.</p>
+  <nav class="moderation-tabs" aria-label="Filter comments"><% Comment::STATUSES.each do |status| %><%= link_to status.titleize, admin_comments_path(status: status), class: ("moderation-tab active" if @status == status) %><% end %></nav>
+  <% if @comments.any? %>
+    <div class="moderation-list"><% @comments.each do |comment| %>
+      <article class="moderation-card">
+        <header class="moderation-meta"><span class="status-pill status-<%= comment.status %>"><%= comment.status.titleize %></span><span>By <strong><%= comment.user.name %></strong></span><time datetime="<%= comment.created_at.iso8601 %>"><%= comment.created_at.strftime("%B %-d, %Y at %-I:%M %p") %></time></header>
+        <p class="moderation-post">On <%= link_to comment.post.title, post_path(comment.post) %></p><p class="moderation-content"><%= comment.content %></p>
+        <div class="moderation-actions"><% unless comment.status == "approved" %><%= button_to "Approve", approve_admin_comment_path(comment, status: @status), method: :patch, class: "button button-primary" %><% end %><% unless comment.status == "rejected" %><%= button_to "Reject", reject_admin_comment_path(comment, status: @status), method: :patch, class: "button button-secondary" %><% end %><%= button_to "Delete", admin_comment_path(comment, status: @status), method: :delete, class: "button button-danger", form: { data: { turbo_confirm: "Delete this comment permanently?" } } %></div>
+      </article>
+    <% end %></div>
+  <% else %><section class="empty-state"><h2>No <%= @status %> comments.</h2><p>This moderation queue is clear.</p></section><% end %>
+</main>
