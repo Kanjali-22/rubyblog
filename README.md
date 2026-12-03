@@ -25,7 +25,7 @@ The app uses Rails ERB views, custom responsive CSS, Rails built-in authenticati
 Run the following commands in an Ubuntu WSL terminal from the project directory. Make sure MySQL 8 is running first. Replace the password placeholder with the password for the configured MySQL `rails_user` account:
 
 ```sh
-cd /home/anjali_dev/projects/rubyblog
+cd /home/rubyblog
 bundle install
 export RAILS_DB_PASSWORD='your-local-mysql-password'
 bin/rails db:prepare
